@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Email Spam Detection System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <div class="logo">ES</div>
+            <h1>Email Spam Detection System</h1>
+            <p>
+                A machine learning-based system for identifying
+                spam and legitimate email messages.
+            </p>
+        </header>
+
+
+        <main class="main-content">
+
+            <section class="input-section">
+
+                <h2>Analyse an Email</h2>
+
+                <p class="instruction">
+                    Paste the email message below to check whether
+                    it is spam or legitimate.
+                </p>
+
+                <form method="POST">
+
+                    <label for="email_text">Email Message</label>
+
+                    <textarea
+                        id="email_text"
+                        name="email_text"
+                        placeholder="Paste your email message here..."
+                        required
+                    >{{ email_text }}</textarea>
+
+                    <button type="submit">
+                        Analyse Email
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            {% if result %}
+
+            <section class="result-section">
+
+                <h2>Analysis Result</h2>
+
+                <div class="result-card
+                    {% if result == 'SPAM' %}
+                        spam-result
+                    {% else %}
+                        ham-result
+                    {% endif %}
+                ">
+
+                    {% if result == 'SPAM' %}
+                        <h3>SPAM DETECTED</h3>
+                        <p>
+                            The machine learning model classified
+                            this email as spam.
+                        </p>
+                    {% else %}
+                        <h3>LEGITIMATE EMAIL</h3>
+                        <p>
+                            The machine learning model classified
+                            this email as legitimate.
+                        </p>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="probability-section">
+
+                    <h3>Prediction Probabilities</h3>
+
+                    <div class="probability-item">
+                        <span>Spam</span>
+                        <strong>{{ probabilities['spam'] }}%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div
+                            class="progress spam-progress"
+                            style="width: {{ probabilities['spam'] }}%;">
+                        </div>
+                    </div>
+
+
+                    <div class="probability-item">
+                        <span>Legitimate</span>
+                        <strong>{{ probabilities['ham'] }}%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div
+                            class="progress ham-progress"
+                            style="width: {{ probabilities['ham'] }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+        </main>
+
+
+        <footer>
+            <p>
+                Powered by Machine Learning | Email Spam Detection System
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
