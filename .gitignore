@@ -18,3 +18,4 @@ dataset/easy_ham/
 
 # Environment variables
 .env
+email_dataset.csv
